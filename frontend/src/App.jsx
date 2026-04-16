@@ -22,7 +22,18 @@ const ProtectedRoute = ({ children }) => {
 };
 
 const AppShell = () => {
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="loading-center" style={{ minHeight: '100vh' }}>
+        <div className="spinner" style={{ width: 32, height: 32 }} />
+        <span style={{ color: 'var(--cyan)', fontFamily: 'var(--font-mono)', fontSize: '0.8rem' }}>
+          INITIALIZING GRAPH...
+        </span>
+      </div>
+    );
+  }
 
   if (!user) {
     return (

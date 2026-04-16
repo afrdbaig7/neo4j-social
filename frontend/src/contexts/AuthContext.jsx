@@ -9,17 +9,43 @@ export const AuthProvider = ({ children }) => {
   const [toasts, setToasts] = useState([]);
 
   useEffect(() => {
-    const token = localStorage.getItem('token');
-    const storedUser = localStorage.getItem('user');
-    if (token && storedUser) {
-      try {
-        setUser(JSON.parse(storedUser));
-        api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-      } catch {
-        localStorage.clear();
+    const initAuth = async () => {
+      const token = localStorage.getItem('token');
+      const storedUser = localStorage.getItem('user');
+      
+      if (token && storedUser) {
+        try {
+          setUser(JSON.parse(storedUser));
+          api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+          setLoading(false);
+          return;
+        } catch {
+          localStorage.clear();
+        }
       }
-    }
-    setLoading(false);
+
+      // Auto-login as Demo User
+      try {
+        let res;
+        try {
+          res = await api.post('/auth/login', { email: 'demo@example.com', password: 'password123' });
+        } catch {
+          res = await api.post('/auth/signup', { name: 'Guest User', email: 'demo@example.com', password: 'password123' });
+        }
+        
+        const { token, user: userData } = res.data;
+        localStorage.setItem('token', token);
+        localStorage.setItem('user', JSON.stringify(userData));
+        api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+        setUser(userData);
+      } catch (err) {
+        console.error('Auto login failed:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    initAuth();
   }, []);
 
   const login = useCallback((token, userData) => {
