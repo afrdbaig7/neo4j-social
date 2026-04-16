@@ -1,0 +1,24 @@
+{
+  "name": "neo4j-social",
+  "version": "1.0.0",
+  "description": "GraphSocial — Neo4j-powered social network on Netlify",
+  "scripts": {
+    "build": "cd frontend && npm install && npm run build",
+    "dev": "netlify dev",
+    "dev:backend": "node backend/server.js",
+    "dev:frontend": "cd frontend && npm run dev"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "neo4j-driver": "^5.14.0",
+    "serverless-http": "^3.2.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.0.0"
+  }
+}

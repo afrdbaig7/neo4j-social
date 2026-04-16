@@ -1,0 +1,83 @@
+.feed-tabs {
+  display: flex;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.tab-btn {
+  padding: 6px 16px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.tab-btn.active {
+  background: var(--cyan-dim);
+  color: var(--cyan);
+  border-color: rgba(0,229,255,0.2);
+}
+
+.tab-btn:hover:not(.active) {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+/* ── Create Post ── */
+.create-post-form {
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.compose-header {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.compose-input {
+  flex: 1;
+  min-height: 80px;
+  font-size: 0.95rem;
+}
+
+.compose-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.chars-left {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+.chars-left.warn {
+  color: var(--orange);
+}
+
+/* ── Posts ── */
+.posts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.feed-footer {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  margin-top: 4px;
+}

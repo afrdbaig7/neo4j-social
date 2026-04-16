@@ -1,0 +1,26 @@
+[build]
+  command = "npm install && cd frontend && npm install && npm run build"
+  publish = "frontend/dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["backend/**"]
+
+[dev]
+  command = "cd frontend && npm run dev"
+  targetPort = 5173
+  port = 8888
+  autoLaunch = false
+
+# Route ALL /api/* requests to the serverless Express function
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+
+# SPA fallback - all other routes serve index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
